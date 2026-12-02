@@ -92,4 +92,17 @@ run_step("Configuring a consumer against the installed package"
 run_step("Linking a consumer against the installed package"
     ${CMAKE_COMMAND} --build ${consumer_build} --config Release --parallel 1)
 
+# An installed SDK dependency may call find_dependency(vnm_fonts) after a
+# sibling source dependency has already introduced the build-tree alias.
+run_step("Discovering the installed package alongside the source target"
+    ${CMAKE_COMMAND}
+    -S ${VNM_FONTS_SOURCE_DIR}/tests/installed_package_consumer
+    -B ${VNM_FONTS_BUILD_ROOT}/mixed
+    -G ${VNM_FONTS_GENERATOR}
+    -DCMAKE_MAKE_PROGRAM=${VNM_FONTS_MAKE_PROGRAM}
+    -DCMAKE_CXX_COMPILER=${VNM_FONTS_CXX_COMPILER}
+    "-DCMAKE_PREFIX_PATH=${consumer_prefix_path}"
+    -DVNM_FONTS_EXPECTED_PREFIX=${staging_prefix}
+    -DVNM_FONTS_PREEXISTING_SOURCE_DIR=${VNM_FONTS_SOURCE_DIR})
+
 message(STATUS "A consumer outside the build tree finds and links the installed package.")

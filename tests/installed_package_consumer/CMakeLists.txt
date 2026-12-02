@@ -1,17 +1,23 @@
 cmake_minimum_required(VERSION 3.21)
 
-# A consumer that has nothing but an install tree: it finds the package, links
-# vnm::fonts and calls into it. Nothing here names a path inside the vnm_fonts
-# build or source tree, which is the whole point - the in-tree consumer fixture
-# links through the alias the build defines and cannot tell a missing package
-# from a working one.
+# The standalone case finds and links the installed SDK. A second configure
+# reaches the same package through an existing source dependency.
 project(vnm_fonts_installed_package_consumer LANGUAGES CXX)
 
 if(NOT VNM_FONTS_EXPECTED_PREFIX)
     message(FATAL_ERROR "VNM_FONTS_EXPECTED_PREFIX must identify the staged installation.")
 endif()
+if(VNM_FONTS_PREEXISTING_SOURCE_DIR)
+    add_subdirectory("${VNM_FONTS_PREEXISTING_SOURCE_DIR}" source-fonts)
+endif()
 find_package(vnm_fonts CONFIG REQUIRED
     PATHS "${VNM_FONTS_EXPECTED_PREFIX}" NO_DEFAULT_PATH)
+if(VNM_FONTS_PREEXISTING_SOURCE_DIR)
+    get_target_property(resources vnm::fonts VNM_FONTS_RESOURCE_DIRECTORY)
+    if(NOT resources STREQUAL "${VNM_FONTS_PREEXISTING_SOURCE_DIR}/fonts")
+        message(FATAL_ERROR "Package discovery changed the source target's resource directory")
+    endif()
+endif()
 file(REAL_PATH "${VNM_FONTS_EXPECTED_PREFIX}" expected_prefix)
 file(REAL_PATH "${vnm_fonts_DIR}" resolved_package)
 cmake_path(IS_PREFIX expected_prefix "${resolved_package}" NORMALIZE package_is_staged)
