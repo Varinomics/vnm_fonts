@@ -71,7 +71,12 @@ install(FILES ${VNM_FONTS_LICENSE_FILES} ${VNM_FONTS_NOTICES_FILE}
 if(Qt6_FOUND)
     # File-only consumers incur no resource compilation; linking or requesting
     # package installation brings the library into their build.
-    add_library(vnm_fonts STATIC EXCLUDE_FROM_ALL
+    if(VNM_FONTS_BUILD_SHARED)
+        set(fonts_linkage SHARED)
+    else()
+        set(fonts_linkage STATIC)
+    endif()
+    add_library(vnm_fonts ${fonts_linkage} EXCLUDE_FROM_ALL
         src/vnm_font_namespace.cpp
         src/vnm_font_namespace.h
         vnm_fonts.qrc)
@@ -82,8 +87,14 @@ if(Qt6_FOUND)
     # it took this repository as a subproject or found the installed package.
     set_target_properties(vnm_fonts PROPERTIES
         AUTORCC     ON
-        EXPORT_NAME fonts
-        VERSION     ${PROJECT_VERSION})
+        EXPORT_NAME fonts)
+    if(VNM_FONTS_BUILD_SHARED)
+        target_compile_definitions(vnm_fonts INTERFACE VNM_FONTS_SHARED)
+        set_target_properties(vnm_fonts PROPERTIES CXX_VISIBILITY_PRESET hidden)
+        if(WIN32)
+            set_target_properties(vnm_fonts PROPERTIES PREFIX "")
+        endif()
+    endif()
 
     target_include_directories(vnm_fonts PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src>
@@ -92,6 +103,31 @@ if(Qt6_FOUND)
     target_compile_features(vnm_fonts PUBLIC cxx_std_17)
 
     add_library(vnm::fonts ALIAS vnm_fonts)
+
+    # A directly linked resource object supplies the initializer referenced by
+    # initialize_resources(). The linker then leaves the full resource member
+    # in the static archive for other consumers, including the installed SDK.
+    function(vnm_fonts_embed_subset executable)
+        get_target_property(linkage vnm_fonts TYPE)
+        get_target_property(target_type ${executable} TYPE)
+        if(NOT linkage STREQUAL "STATIC_LIBRARY" OR NOT target_type STREQUAL "EXECUTABLE" OR NOT ARGN)
+            message(FATAL_ERROR "vnm_fonts_embed_subset requires an executable, static vnm_fonts and a font list")
+        endif()
+        get_target_property(fonts_source vnm_fonts SOURCE_DIR)
+        set(font_directory "${fonts_source}/fonts")
+        file(GLOB_RECURSE shipped_files RELATIVE "${font_directory}"
+            "${font_directory}/*.otf" "${font_directory}/*.ttf")
+        set(resources)
+        foreach(font IN LISTS ARGN)
+            if(NOT font IN_LIST shipped_files)
+                message(FATAL_ERROR "Unknown vnm_fonts resource '${font}'")
+            endif()
+            list(APPEND resources "${font_directory}/${font}")
+        endforeach()
+        qt6_add_resources(${executable} "${executable}_fonts"
+            PREFIX "/vnm_fonts" BASE "${font_directory}" FILES ${resources}
+            OPTIONS --name vnm_fonts)
+    endfunction()
 
     # Installation is an explicit idempotent source-package operation. A later
     # consumer can request it even when a file-only dependency included us first.
@@ -104,7 +140,7 @@ if(Qt6_FOUND)
         set_target_properties(vnm_fonts PROPERTIES EXCLUDE_FROM_ALL FALSE)
         get_target_property(fonts_source vnm_fonts SOURCE_DIR)
         get_target_property(fonts_binary vnm_fonts BINARY_DIR)
-        get_target_property(fonts_version vnm_fonts VERSION)
+        get_directory_property(fonts_version DIRECTORY "${fonts_source}" DEFINITION PROJECT_VERSION)
         include(CMakePackageConfigHelpers)
 
         # The font files travel with the package so VNM_FONTS_DIRECTORY means
@@ -116,6 +152,10 @@ if(Qt6_FOUND)
         install(TARGETS vnm_fonts
             EXPORT vnm_fonts-targets
             ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+                    COMPONENT ${VNM_FONTS_INSTALL_COMPONENT}
+            LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+                    COMPONENT ${VNM_FONTS_INSTALL_COMPONENT}
+            RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
                     COMPONENT ${VNM_FONTS_INSTALL_COMPONENT}
             INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/vnm_fonts)
         install(FILES ${fonts_source}/src/vnm_font_namespace.h
@@ -242,6 +282,14 @@ if(VNM_FONTS_BUILD_TESTS AND Qt6_FOUND)
     add_test(NAME vnm_fonts_consumer COMMAND vnm_fonts_consumer_tests)
     set_tests_properties(vnm_fonts_consumer PROPERTIES
         ENVIRONMENT "${vnm_fonts_test_environment}")
+
+    if(NOT VNM_FONTS_BUILD_SHARED)
+        add_executable(vnm_fonts_subset_tests tests/vnm_fonts_subset_tests.cpp)
+        target_link_libraries(vnm_fonts_subset_tests PRIVATE vnm::fonts)
+        vnm_fonts_embed_subset(vnm_fonts_subset_tests FontAwesome.otf msdf/RobotoCondensed-Light.ttf)
+        add_test(NAME vnm_fonts_subset COMMAND vnm_fonts_subset_tests)
+        set_tests_properties(vnm_fonts_subset PROPERTIES ENVIRONMENT "${vnm_fonts_test_environment}")
+    endif()
 
     # Proves the inclusion guard: a project that adds this repository twice
     # still configures. It runs configure only, which is what it is testing, so

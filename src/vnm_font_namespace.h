@@ -30,6 +30,14 @@
 #include <QMap>
 #include <QString>
 
+#if defined(vnm_fonts_EXPORTS)
+#define VNM_FONTS_API Q_DECL_EXPORT
+#elif defined(VNM_FONTS_SHARED)
+#define VNM_FONTS_API Q_DECL_IMPORT
+#else
+#define VNM_FONTS_API
+#endif
+
 namespace vnm_fonts {
 
 // The mark appended to every family name this library isolates.
@@ -93,7 +101,7 @@ struct Registered_font
 // name in name ID 6, in every platform, encoding and language record present.
 // Style names (2, 17) and the copyright, version, designer, vendor and licence
 // records (0, 5, 7 and 9 to 14) are left exactly as upstream wrote them.
-Marked_font mark_font_family(
+VNM_FONTS_API Marked_font mark_font_family(
     const QByteArray&      font_bytes,
     const Family_override& overrides = Family_override());
 
@@ -102,22 +110,22 @@ Marked_font mark_font_family(
 // font database reports lacks the mark, or when the family the name table
 // declares is not among those reported. There is no fallback to the unmarked
 // font: registering that is the defect this call prevents.
-Registered_font register_marked_font(
+VNM_FONTS_API Registered_font register_marked_font(
     const QByteArray&      font_bytes,
     const Family_override& overrides = Family_override());
 
 // Makes the fonts built into this library reachable under ":/vnm_fonts/".
-// This library is static, so the linker discards the generated resource
-// initializer unless something references it; this call is that reference.
+// In a static build this references the generated resource initializer so
+// the linker includes the resource object in the consumer.
 // register_shipped_font calls it, so a consumer that only registers fonts needs
 // nothing. A consumer reading ":/vnm_fonts/..." itself must call it first.
 // Calling it more than once is harmless.
-void initialize_resources();
+VNM_FONTS_API void initialize_resources();
 
 // Registers one of the fonts this library carries, resolving its resource path
 // and registration behavior from the one table that holds them. Registering the
 // same font twice in a process returns the family the first call produced
 // rather than registering the bytes again.
-Registered_font register_shipped_font(Shipped_font font);
+VNM_FONTS_API Registered_font register_shipped_font(Shipped_font font);
 
 }

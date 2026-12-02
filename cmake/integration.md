@@ -12,7 +12,7 @@ cmake --install build --config Release --prefix /path/to/install
 ```
 
 Set `CMAKE_PREFIX_PATH` to your Qt installation if CMake cannot find it.
-Installation includes the static library, public header, CMake package, font
+Installation includes the library, public header, CMake package, font
 files, licenses, and notices. An application can then use
 `find_package(vnm_fonts REQUIRED)` and link `vnm::fonts`; set `CMAKE_PREFIX_PATH`
 to the install prefix if needed.
@@ -42,6 +42,24 @@ call this function.
 
 The installed package requires Qt and sets `VNM_FONTS_DIRECTORY` to its
 installed font directory.
+
+## Packaging fonts for desktop processes
+
+The default static target embeds the full collection. A product whose
+executables and plugins share a private Qt runtime can set
+`VNM_FONTS_BUILD_SHARED` to `ON` before the first source inclusion.
+Package the resulting shared library alongside the runtime libraries used by
+each process. Font registration and the `:/vnm_fonts/` paths stay the same.
+
+A source consumer linking the static target can select the resources of a
+single executable. Pass paths relative to `fonts/`, including any resources
+read directly by the executable or its statically linked dependencies.
+
+```cmake
+vnm_fonts_embed_subset(my_app UbuntuSansMonoDerivativeVnm-Regular.ttf FontAwesome.otf)
+```
+
+Other executables and the installed SDK retain the full collection.
 
 ## Including licenses in application packages
 

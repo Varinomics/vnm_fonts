@@ -47,7 +47,7 @@ source with `add_subdirectory(vnm_fonts)` and locate the fonts through
 
 ## Qt library
 
-The static `vnm::fonts` library embeds the fonts and registers them with Qt.
+The `vnm::fonts` library embeds the fonts and registers them with Qt.
 It isolates their family names from installed fonts to avoid collisions,
 without changing the files on disk.
 
