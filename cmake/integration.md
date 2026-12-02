@@ -61,6 +61,12 @@ vnm_fonts_embed_subset(my_app UbuntuSansMonoDerivativeVnm-Regular.ttf FontAwesom
 
 Other executables and the installed SDK retain the full collection.
 
+Consumers supporting older SDKs can select a subset when the static
+`vnm::fonts` target has the `VNM_FONTS_RESOURCE_DIRECTORY` property and
+`vnm_fonts_embed_subset` is available. The property identifies the font
+directory owned by that target, including in builds that also discover a
+different SDK installation.
+
 ## Including licenses in application packages
 
 The source subdirectory installs the font licenses and `THIRD_PARTY_NOTICES.md`
