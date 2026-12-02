@@ -51,7 +51,7 @@ executables and plugins share a private Qt runtime can set
 Package the resulting shared library alongside the runtime libraries used by
 each process. Font registration and the `:/vnm_fonts/` paths stay the same.
 
-A source consumer linking the static target can select the resources of a
+A consumer linking the static target can select the resources of a
 single executable. Pass paths relative to `fonts/`, including any resources
 read directly by the executable or its statically linked dependencies.
 

@@ -36,3 +36,7 @@ endif()
 # test, so the call has to be reachable from a real link, not merely compiled.
 add_executable(consumer consumer.cpp)
 target_link_libraries(consumer PRIVATE vnm::fonts)
+
+add_executable(subset_consumer ../vnm_fonts_subset_tests.cpp)
+target_link_libraries(subset_consumer PRIVATE vnm::fonts)
+vnm_fonts_embed_subset(subset_consumer FontAwesome.otf msdf/RobotoCondensed-Light.ttf)
