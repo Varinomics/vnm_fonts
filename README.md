@@ -9,6 +9,7 @@ Qt library for loading them under distinct family names.
 |---|---|
 | Roboto Condensed Regular | `RobotoCondensed-Regular.ttf` |
 | Roboto Condensed Light | `RobotoCondensed-Light.ttf` |
+| Roboto Condensed Bold | `RobotoCondensed-Bold.ttf` |
 | Font Awesome 4 | `FontAwesome.otf` |
 | Font Awesome 7 Brands | `FontAwesome7Brands-Regular.otf` |
 | Font Awesome 7 Free Regular | `FontAwesome7Free-Regular.otf` |
@@ -89,8 +90,8 @@ fall back to an unmarked font. Successful registrations are reused when the
 same face is requested again.
 
 Registered family names have a ` (vnm)` suffix, except for the already distinct
-`Ubuntu Sans Mono derivative vnm`. Roboto Condensed Regular and Light share one
-family with separate styles; Font Awesome 7 Free Regular and Solid register as
+`Ubuntu Sans Mono derivative vnm`. Roboto Condensed Regular, Light and Bold share one
+family with separate styles. Font Awesome 7 Free Regular and Solid register as
 separate families.
 
 `register_shipped_font()` initializes the embedded resources. Applications

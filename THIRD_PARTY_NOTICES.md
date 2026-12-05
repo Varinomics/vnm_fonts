@@ -13,6 +13,7 @@ family name because it is already derivative-specific.
 |---|---|---|
 | Roboto Condensed | `RobotoCondensed-Regular.ttf` | Google Fonts |
 | Roboto Condensed Light | `RobotoCondensed-Light.ttf` | Google Fonts |
+| Roboto Condensed | `RobotoCondensed-Bold.ttf` | Google Fonts |
 | FontAwesome | `FontAwesome.otf` | Font Awesome 4.7.0 |
 | Font Awesome 7 Brands | `FontAwesome7Brands-Regular.otf` | Font Awesome 7.3.1 |
 | Font Awesome 7 Free | `FontAwesome7Free-Regular.otf` | Font Awesome 7.3.1 |
@@ -28,11 +29,12 @@ Shipped files:
 
 - `fonts/RobotoCondensed-Regular.ttf`
 - `fonts/RobotoCondensed-Light.ttf`
+- `fonts/RobotoCondensed-Bold.ttf`
 - `fonts/msdf/RobotoCondensed-Regular.ttf`
 - `fonts/msdf/RobotoCondensed-Light.ttf`
 
 The top-level files are Roboto Condensed version 3.016 (2026), the release's
-static hinted Regular and Light instances. The `msdf/` copies are Varinomics
+static hinted Regular, Light and Bold instances. The `msdf/` copies are Varinomics
 derivatives for distance-field rendering: overlapping contours are merged
 using their nonzero fill rule and hinting is removed. Names, character mapping,
 advances, line metrics and layout tables are preserved. The original hinted
@@ -50,8 +52,8 @@ Source:
 - https://github.com/googlefonts/roboto-3-classic
 - Revision 5166f3d07889bf7d3732fb72e09623d7e52f862b
 - https://github.com/googlefonts/roboto-3-classic/releases/download/v3.016/Roboto_v3.016.zip
-- Archive paths: `hinted/static/RobotoCondensed-Regular.ttf` and
-  `hinted/static/RobotoCondensed-Light.ttf`
+- Archive paths: `hinted/static/RobotoCondensed-Regular.ttf`,
+  `hinted/static/RobotoCondensed-Light.ttf` and `hinted/static/RobotoCondensed-Bold.ttf`
 - https://raw.githubusercontent.com/googlefonts/roboto-3-classic/5166f3d07889bf7d3732fb72e09623d7e52f862b/OFL.txt
 
 Details in `THIRD_PARTY/roboto_condensed_fonts.toml`.

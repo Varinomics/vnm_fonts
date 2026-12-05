@@ -44,6 +44,7 @@ std::vector<vnm_fonts::Shipped_font> every_shipped_font()
     return {
         Shipped_font::ROBOTO_CONDENSED_REGULAR,
         Shipped_font::ROBOTO_CONDENSED_LIGHT,
+        Shipped_font::ROBOTO_CONDENSED_BOLD,
         Shipped_font::FONT_AWESOME_4,
         Shipped_font::FONT_AWESOME_7_BRANDS,
         Shipped_font::FONT_AWESOME_7_FREE_REGULAR,
@@ -107,8 +108,8 @@ int main(int argc, char** argv)
         families.insert(registered.family);
     }
 
-    // The two Roboto weights deliberately share one family, so twelve fonts
-    // make eleven families. Anything fewer means two faces merged.
+    // The Roboto weights deliberately share one family. Anything fewer than
+    // eleven families means unrelated faces merged.
     check(families.size() == 11,
           QStringLiteral("the shipped fonts registered %1 families, expected 11: %2")
               .arg(families.size())
@@ -123,6 +124,6 @@ int main(int argc, char** argv)
         std::fprintf(stderr, "%d check(s) failed.\n", s_failures);
         return 1;
     }
-    std::printf("PASS 12 shipped fonts register by id into 11 families.\n");
+    std::printf("PASS %zu shipped fonts register by id into 11 families.\n", every_shipped_font().size());
     return 0;
 }

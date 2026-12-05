@@ -14,7 +14,7 @@ upstream_license_path = "OFL.txt"
 upstream_license_url = "https://raw.githubusercontent.com/googlefonts/roboto-3-classic/5166f3d07889bf7d3732fb72e09623d7e52f862b/OFL.txt"
 upstream_license_sha256 = "061402327a96aadb0bfb694a960ed289ecd38d383e396243831ab81feb109c41"
 
-family_grouping = "The Light face carries the shared typographic family in name ID 16 and its own weight in name ID 1, which is how upstream groups the pair into one family. The runtime patcher suffixes both records, so the pair stays one family with two styles."
+family_grouping = "Regular and Bold share the family in name ID 1. Light carries that typographic family in name ID 16 and its own weight in name ID 1. The runtime patcher suffixes both family records, preserving the three styles in one family."
 
 [[artifact]]
 key = "roboto-condensed-regular"
@@ -74,4 +74,16 @@ source_path = "hinted/static/RobotoCondensed-Light.ttf"
 source_url = "https://github.com/googlefonts/roboto-3-classic/releases/download/v3.016/Roboto_v3.016.zip"
 sha256 = "96ddf4e4a1a90cdaf760e24ed90243b48c2f62ed565b8d35f6edfc90f0aeaa15"
 size = 463532
+modifications = "none"
+
+[[artifact]]
+key = "roboto-condensed-bold"
+path = "fonts/RobotoCondensed-Bold.ttf"
+upstream_family = "Roboto Condensed"
+style = "Bold"
+version = "Version 3.016; 2026"
+source_path = "hinted/static/RobotoCondensed-Bold.ttf"
+source_url = "https://github.com/googlefonts/roboto-3-classic/releases/download/v3.016/Roboto_v3.016.zip"
+sha256 = "f910b672ba95b5715b7f9c6bbbc3c1ba9d48d2c31e22eb92675058c1719bb0a6"
+size = 464780
 modifications = "none"

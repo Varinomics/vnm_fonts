@@ -67,6 +67,7 @@ enum class Shipped_font
     UBUNTU_SANS_MONO_DERIVATIVE_VNM_REGULAR,
     JETBRAINS_MONO,
     FIRA_CODE,
+    ROBOTO_CONDENSED_BOLD,
 };
 
 // A patched font, or the reason it could not be patched. The bytes differ from

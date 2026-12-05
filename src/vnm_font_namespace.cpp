@@ -557,6 +557,8 @@ constexpr Shipped_font_entry k_shipped_fonts[] = {
      ":/vnm_fonts/RobotoCondensed-Regular.ttf",     0,  nullptr},
     {Shipped_font::ROBOTO_CONDENSED_LIGHT,
      ":/vnm_fonts/RobotoCondensed-Light.ttf",       0,  nullptr},
+    {Shipped_font::ROBOTO_CONDENSED_BOLD,
+     ":/vnm_fonts/RobotoCondensed-Bold.ttf",        0,  nullptr},
     {Shipped_font::FONT_AWESOME_4,
      ":/vnm_fonts/FontAwesome.otf",                 0,  nullptr},
     {Shipped_font::FONT_AWESOME_7_BRANDS,

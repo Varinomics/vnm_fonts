@@ -7,7 +7,7 @@
 //      face. The derivative shipped face keeps its published family name.
 //   3. Each marked family appears exactly once in the font database.
 //   4. The patch changes only the name table.
-//   5. The two Roboto faces form one family with two styles, and the two Font
+//   5. The Roboto faces form one family with distinct styles, and the two Font
 //      Awesome 7 Free faces form two distinct families.
 //
 // Failures print to stderr and the process exits non-zero. Nothing here aborts.
@@ -67,6 +67,7 @@ std::vector<Font_case> font_cases()
     return {
         {QStringLiteral("RobotoCondensed-Regular.ttf"),    QStringLiteral("Roboto Condensed (vnm)"),         {}},
         {QStringLiteral("RobotoCondensed-Light.ttf"),      QStringLiteral("Roboto Condensed (vnm)"),         {}},
+        {QStringLiteral("RobotoCondensed-Bold.ttf"),       QStringLiteral("Roboto Condensed (vnm)"),         {}},
         {QStringLiteral("FontAwesome.otf"),                QStringLiteral("FontAwesome (vnm)"),              {}},
         {QStringLiteral("FontAwesome7Brands-Regular.otf"), QStringLiteral("Font Awesome 7 Brands (vnm)"),    {}},
         {QStringLiteral("FontAwesome7Free-Regular.otf"),   QStringLiteral("Font Awesome 7 Free (vnm)"),      {}},
@@ -229,7 +230,7 @@ int main(int argc, char** argv)
 
     // Property 5: the deliberate grouping, and the deliberate separation.
     check_family_grouping(QStringLiteral("Roboto Condensed (vnm)"),
-                          {QStringLiteral("Regular"), QStringLiteral("Light")});
+                          {QStringLiteral("Regular"), QStringLiteral("Light"), QStringLiteral("Bold")});
     check(QStringLiteral("Font Awesome 7 Free (vnm)") !=
               QStringLiteral("Font Awesome 7 Free Solid (vnm)"),
           QStringLiteral("the two Font Awesome 7 Free faces must not share a family"));
