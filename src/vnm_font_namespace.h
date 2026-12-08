@@ -14,7 +14,7 @@
 // redistributes differs from what upstream published.
 //
 // Callers must not construct the marked family name themselves, and should not
-// handle font bytes or family overrides either. Ask for a shipped font by id:
+// resolve resource paths or family overrides either. Ask for a shipped font by id:
 //
 //     const vnm_fonts::Registered_font sans =
 //         vnm_fonts::register_shipped_font(vnm_fonts::Shipped_font::ROBOTO_CONDENSED_REGULAR);
@@ -27,6 +27,7 @@
 // a hand-written override table is how a consumer silently merges two families.
 
 #include <QByteArray>
+#include <QFont>
 #include <QMap>
 #include <QString>
 
@@ -122,6 +123,27 @@ VNM_FONTS_API Registered_font register_marked_font(
 // nothing. A consumer reading ":/vnm_fonts/..." itself must call it first.
 // Calling it more than once is harmless.
 VNM_FONTS_API void initialize_resources();
+
+// A detached consumer (for example a browser process) needs the same isolated
+// face bytes and family token as Qt. This value comes from the existing shipped
+// font table; consumers do not resolve paths, repeat overrides or rename faces.
+// QByteArray copies share storage until a caller changes its own copy.
+struct Shipped_font_data
+{
+    QByteArray bytes;
+    QString family;
+    QString media_type;
+    int weight = QFont::Normal;
+    QFont::Style style = QFont::StyleNormal;
+    QString error;
+
+    bool is_valid() const { return error.isEmpty() && !bytes.isEmpty() && !family.isEmpty(); }
+};
+
+// Requires a live QGuiApplication and its GUI thread, like registration. The
+// returned bytes use exactly the registered isolation/override policy and are
+// cached by shipped ID. Failure is explicit; no system-font fallback is made.
+VNM_FONTS_API Shipped_font_data read_shipped_font(Shipped_font font);
 
 // Registers one of the fonts this library carries, resolving its resource path
 // and registration behavior from the one table that holds them. Registering the

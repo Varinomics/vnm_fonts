@@ -2,6 +2,9 @@
 
 #include <QFile>
 #include <QFontDatabase>
+#include <QGuiApplication>
+#include <QRawFont>
+#include <QThread>
 #include <QMap>
 #include <QStringConverter>
 #include <QStringList>
@@ -608,6 +611,60 @@ QMap<int, Registered_font>& registration_cache()
 void initialize_resources()
 {
     ::qInitResources_vnm_fonts();
+}
+
+Shipped_font_data read_shipped_font(Shipped_font font)
+{
+    Shipped_font_data data;
+    if (!qobject_cast<QGuiApplication*>(QCoreApplication::instance()) ||
+        QCoreApplication::instance()->thread() != QThread::currentThread())
+    {
+        data.error = QStringLiteral("Shipped font data requires the QGuiApplication thread.");
+        return data;
+    }
+    static QMap<int, Shipped_font_data> cache;
+    const int key = static_cast<int>(font);
+    const auto found = cache.constFind(key);
+    if (found != cache.constEnd()) {
+        return *found;
+    }
+    const auto registered = register_shipped_font(font);
+    if (!registered.is_valid()) {
+        data.error = registered.error;
+        return data;
+    }
+    const auto* entry = entry_for(font);
+    QFile file(QString::fromLatin1(entry->resource_path));
+    if (!file.open(QIODevice::ReadOnly)) {
+        data.error = QStringLiteral("The registered shipped font resource is unavailable.");
+        return data;
+    }
+    auto bytes = file.readAll();
+    if (entry->mark_family) {
+        Family_override overrides;
+        if (entry->override_name_id != 0) {
+            overrides.insert(entry->override_name_id, QString::fromLatin1(entry->override_value));
+        }
+        auto marked = mark_font_family(bytes, overrides);
+        if (!marked.is_valid() || marked.family != registered.family) {
+            data.error = marked.is_valid()
+                ? QStringLiteral("The shipped face does not match its registered family.") : marked.error;
+            return data;
+        }
+        bytes = std::move(marked.bytes);
+    }
+    const QRawFont face(bytes, 16, QFont::PreferDefaultHinting);
+    if (!face.isValid()) {
+        data.error = QStringLiteral("The registered shipped face could not be decoded.");
+        return data;
+    }
+    data.bytes = std::move(bytes);
+    data.family = registered.family;
+    data.media_type = data.bytes.startsWith("OTTO") ? QStringLiteral("font/otf") : QStringLiteral("font/ttf");
+    data.weight = face.weight();
+    data.style = face.style();
+    cache.insert(key, data);
+    return data;
 }
 
 Registered_font register_shipped_font(Shipped_font font)

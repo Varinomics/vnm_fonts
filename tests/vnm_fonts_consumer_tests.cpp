@@ -19,6 +19,7 @@
 
 #include <QFile>
 #include <QFontDatabase>
+#include <QRawFont>
 #include <QGuiApplication>
 #include <QSet>
 #include <QString>
@@ -104,6 +105,29 @@ int main(int argc, char** argv)
                   .arg(again.font_id)
                   .arg(registered.family)
                   .arg(registered.font_id));
+
+        const auto data = vnm_fonts::read_shipped_font(font);
+        if (!check(data.is_valid(), QStringLiteral("detached face %1: %2").arg(registered.family, data.error))) {
+            continue;
+        }
+        check(data.family == registered.family, QStringLiteral("detached and Qt family tokens differ"));
+        const QRawFont detached(data.bytes, 16, QFont::PreferDefaultHinting);
+        const int detached_id = QFontDatabase::addApplicationFontFromData(data.bytes);
+        check(detached.isValid() && detached_id >= 0 &&
+                  QFontDatabase::applicationFontFamilies(detached_id).contains(registered.family),
+              QStringLiteral("the detached bytes do not declare the registered family"));
+        if (detached_id >= 0) {
+            QFontDatabase::removeApplicationFont(detached_id);
+        }
+        check(data.weight == detached.weight() && data.style == detached.style(),
+              QStringLiteral("the detached face metadata differs from its font tables"));
+        auto changed = data;
+        changed.bytes[0] = char(changed.bytes[0] ^ 0xff);
+        check(vnm_fonts::read_shipped_font(font).bytes == data.bytes,
+              QStringLiteral("a consumer changed the cached face bytes"));
+        if (font == vnm_fonts::Shipped_font::ROBOTO_CONDENSED_BOLD) {
+            check(data.weight == QFont::Bold, QStringLiteral("the bold face lost its real weight"));
+        }
 
         families.insert(registered.family);
     }

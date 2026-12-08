@@ -100,6 +100,22 @@ The [public header](src/vnm_font_namespace.h) lists the font IDs and API.
 [Building, installing, and packaging](cmake/integration.md) covers the CMake
 options for consumers.
 
+## Detached renderers
+
+After creating `QGuiApplication`, `read_shipped_font(Shipped_font)` returns the
+same isolated face bytes and family token used by `register_shipped_font()`,
+plus MIME type, weight and style read from the face. Call it on the GUI thread.
+A browser or another process can load those bytes under the returned family;
+it does not need its own font path, name, override or fallback table. The bytes
+are prepared in memory through the existing registration policy. Shipped files
+and their upstream provenance are unchanged.
+
+The returned `Shipped_font_data` owns a shared byte value. Changing a caller's
+copy cannot change a later result. Registration, resource and decoding failures
+are reported in `error`; consumers must check `is_valid()` before publishing a
+face. Distribution of the embedded originals and their in-memory derivatives
+retains the same license and notice obligations below.
+
 ## Licenses
 
 The fonts use SIL Open Font License 1.1 or Ubuntu Font Licence 1.0. When
