@@ -1,0 +1,40 @@
+name = "Noto Sans"
+spdx_license_expression = "OFL-1.1"
+copyright = "Copyright 2015 Google LLC. All Rights Reserved."
+license_text = "LICENSES/NotoSans-OFL-1.1.txt"
+license_text_sha256 = "0dab92d0544f7b233403f14b84a663bdbfa746982eda629e7f4f9ffe1b036feb"
+
+upstream_repository = "https://github.com/notofonts/noto-fonts"
+upstream_revision = "c58682b28b18fd5d3755f4371635f862870c1531"
+upstream_revision_role = "immutable provenance input; not a forward dependency pin"
+upstream_license_path = "LICENSE"
+upstream_license_url = "https://raw.githubusercontent.com/notofonts/noto-fonts/c58682b28b18fd5d3755f4371635f862870c1531/LICENSE"
+upstream_license_sha256 = "0dab92d0544f7b233403f14b84a663bdbfa746982eda629e7f4f9ffe1b036feb"
+upstream_license_note = "The repository's unchanged SIL OFL 1.1 text carries Copyright 2018 The Noto Project Authors (github.com/googlei18n/noto-fonts); the fonts retain their embedded Google LLC copyright and OFL declaration."
+
+source_verification = "Downloaded from the immutable upstream URLs below and confirmed byte-identical to the Noto Sans 2.004 Regular and Bold files used by the native Linux Explorer reference."
+family_grouping = "Regular and Bold share name ID 1. The runtime patcher isolates that family while preserving both styles, glyphs, metrics, layout and hinting."
+
+[[artifact]]
+key = "noto-sans-regular"
+path = "fonts/NotoSans-Regular.ttf"
+upstream_family = "Noto Sans"
+style = "Regular"
+version = 'Version 2.004; ttfautohint (v1.8.3) -l 8 -r 50 -G 200 -x 14 -D latn -f none -a qsq -X ""'
+source_path = "hinted/ttf/NotoSans/NotoSans-Regular.ttf"
+source_url = "https://raw.githubusercontent.com/notofonts/noto-fonts/c58682b28b18fd5d3755f4371635f862870c1531/hinted/ttf/NotoSans/NotoSans-Regular.ttf"
+sha256 = "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d"
+size = 512672
+modifications = "none"
+
+[[artifact]]
+key = "noto-sans-bold"
+path = "fonts/NotoSans-Bold.ttf"
+upstream_family = "Noto Sans"
+style = "Bold"
+version = 'Version 2.004; ttfautohint (v1.8.3) -l 8 -r 50 -G 200 -x 14 -D latn -f none -a qsq -X ""'
+source_path = "hinted/ttf/NotoSans/NotoSans-Bold.ttf"
+source_url = "https://raw.githubusercontent.com/notofonts/noto-fonts/c58682b28b18fd5d3755f4371635f862870c1531/hinted/ttf/NotoSans/NotoSans-Bold.ttf"
+sha256 = "e83493c945848ecd4a9ad0f6d19164541a0d3e23a9c952304a00a46e00272ac5"
+size = 515752
+modifications = "none"
