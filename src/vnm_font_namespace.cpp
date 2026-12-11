@@ -573,6 +573,10 @@ constexpr Shipped_font_entry k_shipped_fonts[] = {
     // free to resolve either.
     {Shipped_font::FONT_AWESOME_7_FREE_SOLID,
      ":/vnm_fonts/FontAwesome7Free-Solid.otf",      16, "Font Awesome 7 Free Solid"},
+    {Shipped_font::NOTO_SANS_REGULAR,
+     ":/vnm_fonts/NotoSans-Regular.ttf",           0,  nullptr},
+    {Shipped_font::NOTO_SANS_BOLD,
+     ":/vnm_fonts/NotoSans-Bold.ttf",              0,  nullptr},
     {Shipped_font::NOTO_SANS_SYMBOLS_2,
      ":/vnm_fonts/NotoSansSymbols2-Regular.ttf",    0,  nullptr},
     {Shipped_font::JULIAMONO,

@@ -18,6 +18,8 @@ family name because it is already derivative-specific.
 | Font Awesome 7 Brands | `FontAwesome7Brands-Regular.otf` | Font Awesome 7.3.1 |
 | Font Awesome 7 Free | `FontAwesome7Free-Regular.otf` | Font Awesome 7.3.1 |
 | Font Awesome 7 Free Solid | `FontAwesome7Free-Solid.otf` | Font Awesome 7.3.1 |
+| Noto Sans | `NotoSans-Regular.ttf` | Noto |
+| Noto Sans | `NotoSans-Bold.ttf` | Noto |
 | Noto Sans Symbols 2 | `NotoSansSymbols2-Regular.ttf` | Noto |
 | JuliaMono | `JuliaMono-Regular.ttf` | JuliaMono |
 | ABeeZee | `ABeeZee-Regular.ttf` | ABeeZee |
@@ -113,6 +115,41 @@ Source:
 - https://fontawesome.com/license/free
 
 Details in `THIRD_PARTY/font_awesome_7_fonts.toml`.
+
+## Noto Sans
+
+Shipped files:
+
+- `fonts/NotoSans-Regular.ttf`
+- `fonts/NotoSans-Bold.ttf`
+
+These are the unchanged hinted static Noto Sans 2.004 faces. They match the
+native Linux Explorer reference, including its Regular text and the Bold face
+selected for its DemiBold headings. Both register under the same isolated
+family token; the name-table isolation preserves outlines, metrics, layout and
+hinting.
+
+License: SIL Open Font License 1.1.
+Local license text: `LICENSES/NotoSans-OFL-1.1.txt`, copied unchanged from the
+upstream repository at the source revision.
+
+Copyright notice carried in the fonts:
+
+- Copyright 2015 Google LLC. All Rights Reserved.
+
+The upstream license text additionally carries:
+
+- Copyright 2018 The Noto Project Authors (github.com/googlei18n/noto-fonts)
+
+Source:
+
+- https://github.com/notofonts/noto-fonts
+- Revision c58682b28b18fd5d3755f4371635f862870c1531
+- https://raw.githubusercontent.com/notofonts/noto-fonts/c58682b28b18fd5d3755f4371635f862870c1531/hinted/ttf/NotoSans/NotoSans-Regular.ttf
+- https://raw.githubusercontent.com/notofonts/noto-fonts/c58682b28b18fd5d3755f4371635f862870c1531/hinted/ttf/NotoSans/NotoSans-Bold.ttf
+- https://raw.githubusercontent.com/notofonts/noto-fonts/c58682b28b18fd5d3755f4371635f862870c1531/LICENSE
+
+Details in `THIRD_PARTY/noto_sans_fonts.toml`.
 
 ## Noto Sans Symbols 2
 

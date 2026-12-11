@@ -72,6 +72,8 @@ std::vector<Font_case> font_cases()
         {QStringLiteral("FontAwesome7Brands-Regular.otf"), QStringLiteral("Font Awesome 7 Brands (vnm)"),    {}},
         {QStringLiteral("FontAwesome7Free-Regular.otf"),   QStringLiteral("Font Awesome 7 Free (vnm)"),      {}},
         {QStringLiteral("FontAwesome7Free-Solid.otf"),     QStringLiteral("Font Awesome 7 Free Solid (vnm)"), solid_override},
+        {QStringLiteral("NotoSans-Regular.ttf"),           QStringLiteral("Noto Sans (vnm)"),                {}},
+        {QStringLiteral("NotoSans-Bold.ttf"),              QStringLiteral("Noto Sans (vnm)"),                {}},
         {QStringLiteral("NotoSansSymbols2-Regular.ttf"),   QStringLiteral("Noto Sans Symbols 2 (vnm)"),      {}},
         {QStringLiteral("JuliaMono-Regular.ttf"),          QStringLiteral("JuliaMono (vnm)"),                {}},
         {QStringLiteral("ABeeZee-Regular.ttf"),            QStringLiteral("ABeeZee (vnm)"),                  {}},
@@ -231,6 +233,8 @@ int main(int argc, char** argv)
     // Property 5: the deliberate grouping, and the deliberate separation.
     check_family_grouping(QStringLiteral("Roboto Condensed (vnm)"),
                           {QStringLiteral("Regular"), QStringLiteral("Light"), QStringLiteral("Bold")});
+    check_family_grouping(QStringLiteral("Noto Sans (vnm)"),
+                          {QStringLiteral("Regular"), QStringLiteral("Bold")});
     check(QStringLiteral("Font Awesome 7 Free (vnm)") !=
               QStringLiteral("Font Awesome 7 Free Solid (vnm)"),
           QStringLiteral("the two Font Awesome 7 Free faces must not share a family"));

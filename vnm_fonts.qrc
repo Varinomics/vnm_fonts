@@ -15,6 +15,8 @@
     <file alias="vnm_fonts/FontAwesome7Brands-Regular.otf">fonts/FontAwesome7Brands-Regular.otf</file>
     <file alias="vnm_fonts/FontAwesome7Free-Regular.otf">fonts/FontAwesome7Free-Regular.otf</file>
     <file alias="vnm_fonts/FontAwesome7Free-Solid.otf">fonts/FontAwesome7Free-Solid.otf</file>
+    <file alias="vnm_fonts/NotoSans-Regular.ttf">fonts/NotoSans-Regular.ttf</file>
+    <file alias="vnm_fonts/NotoSans-Bold.ttf">fonts/NotoSans-Bold.ttf</file>
     <file alias="vnm_fonts/NotoSansSymbols2-Regular.ttf">fonts/NotoSansSymbols2-Regular.ttf</file>
     <file alias="vnm_fonts/JuliaMono-Regular.ttf">fonts/JuliaMono-Regular.ttf</file>
     <file alias="vnm_fonts/ABeeZee-Regular.ttf">fonts/ABeeZee-Regular.ttf</file>

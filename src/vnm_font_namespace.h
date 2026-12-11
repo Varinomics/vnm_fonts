@@ -69,6 +69,8 @@ enum class Shipped_font
     JETBRAINS_MONO,
     FIRA_CODE,
     ROBOTO_CONDENSED_BOLD,
+    NOTO_SANS_REGULAR,
+    NOTO_SANS_BOLD,
 };
 
 // A patched font, or the reason it could not be patched. The bytes differ from

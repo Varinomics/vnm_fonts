@@ -14,6 +14,8 @@ Qt library for loading them under distinct family names.
 | Font Awesome 7 Brands | `FontAwesome7Brands-Regular.otf` |
 | Font Awesome 7 Free Regular | `FontAwesome7Free-Regular.otf` |
 | Font Awesome 7 Free Solid | `FontAwesome7Free-Solid.otf` |
+| Noto Sans Regular | `NotoSans-Regular.ttf` |
+| Noto Sans Bold | `NotoSans-Bold.ttf` |
 | Noto Sans Symbols 2 | `NotoSansSymbols2-Regular.ttf` |
 | JuliaMono | `JuliaMono-Regular.ttf` |
 | ABeeZee | `ABeeZee-Regular.ttf` |
@@ -91,8 +93,8 @@ same face is requested again.
 
 Registered family names have a ` (vnm)` suffix, except for the already distinct
 `Ubuntu Sans Mono derivative vnm`. Roboto Condensed Regular, Light and Bold share one
-family with separate styles. Font Awesome 7 Free Regular and Solid register as
-separate families.
+family with separate styles, as do Noto Sans Regular and Bold. Font Awesome 7
+Free Regular and Solid register as separate families.
 
 `register_shipped_font()` initializes the embedded resources. Applications
 reading `:/vnm_fonts/` directly call `vnm_fonts::initialize_resources()` first.
